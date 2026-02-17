@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КиноМир — Твой гид в мире кино</title>
+    <meta name="description" content="Открой для себя лучшие фильмы и сериалы. Поиск, рейтинги и подробная информация.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;600;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme">
+    <header class="header">
+        <div class="container header__content">
+            <div class="logo">
+                <span class="logo__icon" style="font-size: 1.8rem;">🎬</span>
+                <a href="index.html" class="logo__text"
+                    style="text-decoration: none; color: inherit;">Кино<span>Мир</span></a>
+            </div>
+
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#" class="nav__link active">Главная</a></li>
+                    <li class="nav__item"><a href="#" class="nav__link">Популярное</a></li>
+                    <li class="nav__item"><a href="#" class="nav__link">Топ</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search" id="search-container">
+                    <input type="text" id="search-input" placeholder="Поиск фильма..." autocomplete="off">
+                    <button id="search-button">🔍</button>
+                </div>
+
+                <div class="auth-box" id="auth-box">
+                    <button id="signin-btn" class="btn btn--secondary btn--sm">Войти</button>
+                    <div id="user-profile" class="user-profile hidden">
+                        <div class="user-avatar" id="avatar-trigger">
+                            <img src="" alt="Avatar" id="header-avatar">
+                            <span class="pro-badge hidden" id="header-pro-badge">PRO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="hero-section">
+            <div class="container hero__content">
+                <h2 class="hero__title">Магия кино <br>в каждом кадре</h2>
+                <p class="hero__subtitle">Исследуйте тысячи фильмов, сериалов и мультфильмов в лучшем качестве.</p>
+                <div class="hero-btns">
+                    <button class="btn btn--primary">Смотреть новинки</button>
+                    <button class="btn btn--glass">О проекте</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="movies">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Сейчас в тренде</h2>
+                    <div class="filter-tabs">
+                        <button class="tab-btn active" data-type="popular">Популярно</button>
+                        <button class="tab-btn" data-type="top_rated">Топ рейтинга</button>
+                        <button class="tab-btn" data-type="upcoming">Скоро</button>
+                        <button class="tab-btn" data-type="marvel">Marvel</button>
+                    </div>
+                </div>
+
+                <div class="movies-grid" id="movies-grid">
+                    <!-- Загрузка контента -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="logo__icon">🎬</span>
+                    <span class="logo__text">Кино<span>Мир</span></span>
+                </div>
+                <p>Твой лучший гид в мире кинематографа.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">О нас</a>
+                <a href="#">API</a>
+                <a href="#">Поддержка</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 КиноМир. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно входа -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content modal-content--auth">
+            <span class="close-modal">&times;</span>
+            <div class="auth-form">
+                <h2 class="auth-title">С возвращением</h2>
+                <p class="auth-subtitle">Войдите в свой аккаунт КиноМир</p>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="login-email" placeholder="mail@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="login-password" placeholder="••••••••">
+                </div>
+                <button id="do-login-btn" class="btn btn--primary btn--full">Войти</button>
+                <p class="auth-footer">Новый пользователь? <a href="#" id="go-to-register">Создать аккаунт</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно регистрации -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content modal-content--auth">
+            <span class="close-modal">&times;</span>
+            <div class="auth-form">
+                <h2 class="auth-title">Создать аккаунт</h2>
+                <p class="auth-subtitle">Присоединяйтесь к сообществу КиноМир</p>
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" id="reg-name" placeholder="Как вас зовут?">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="reg-email" placeholder="mail@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="reg-password" placeholder="••••••••">
+                </div>
+                <button id="do-register-btn" class="btn btn--primary btn--full">Зарегистрироваться</button>
+                <p class="auth-footer">Уже есть аккаунт? <a href="#" id="go-to-login">Войти</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно профиля -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content modal-content--profile">
+            <span class="close-modal">&times;</span>
+            <div class="profile-settings">
+                <h2 class="section-title">Ваш профиль</h2>
+                <div class="profile-header">
+                    <div class="profile-avatar-edit">
+                        <img src="" alt="Profile" id="modal-avatar">
+                        <button class="btn-edit-avatar">📷</button>
+                    </div>
+                    <div class="profile-main-info">
+                        <h3 id="display-name">Пользователь</h3>
+                        <p id="display-email">user@example.com</p>
+                        <span class="pro-badge hidden" id="modal-pro-badge">PRO VERSION</span>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="form-group">
+                        <label>Имя профиля</label>
+                        <input type="text" id="edit-name" placeholder="Введите имя">
+                    </div>
+                    <div class="form-group">
+                        <label>Био / О себе</label>
+                        <textarea id="edit-bio" placeholder="Расскажите о своих любимых фильмах..."></textarea>
+                    </div>
+                    <div class="pro-upsell" id="pro-upsell-box">
+                        <div class="pro-upsell__icon">💎</div>
+                        <div class="pro-upsell__content">
+                            <h4>Переходи на PRO</h4>
+                            <p>Забудь про рекламу и смотри в 4K Ultra HD.</p>
+                        </div>
+                        <button id="get-pro-btn" class="btn btn--pro">Активировать</button>
+                    </div>
+                </div>
+
+                <div class="profile-footer">
+                    <button id="save-profile-btn" class="btn btn--primary">Сохранить</button>
+                    <button id="signout-btn" class="btn btn--danger">Выйти</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно деталей фильма -->
+    <div id="movie-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body">
+                <!-- Контент модального окна -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
